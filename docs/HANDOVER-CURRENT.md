@@ -1,10 +1,10 @@
 # Aktuelle Übergabe für den gemeinsamen Entwicklungschat
 
-**Stand:** [Fork-Release 16.f](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.f) für Piwigo 16.5.0 veröffentlicht · [Upstream-Draft #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303)
+**Stand:** [Fork-Release 16.g](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.g) für Piwigo 16.5.0 veröffentlicht · [Upstream-Draft #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303)
 
 **Entwicklungsrepository:** [lfflr/piwigo-openstreetmap](https://github.com/lfflr/piwigo-openstreetmap)
 
-**Arbeitsbasis:** `master` im Fork. Am 04.12.2026 wurde der Rewrite per Fast-Forward von `d94758f` auf `af9d941` übernommen. Der Release-Tag `16.f` bezeichnet weiter den Paketstand `ca23535`.
+**Arbeitsbasis:** `master` im Fork. Am 04.12.2026 wurde der Rewrite per Fast-Forward von `d94758f` auf `af9d941` übernommen. Der Release-Tag `16.g` bezeichnet den geprüften Paketstand `6b0cdb5`.
 
 **Abgeschlossene Fork-PRs:** GitHub führt die Rewrite-Basis [#8](https://github.com/lfflr/piwigo-openstreetmap/pull/8) als gemergt. Der Tag-Sync [#17](https://github.com/lfflr/piwigo-openstreetmap/pull/17) und der GPS-Foto-Workflow [#18](https://github.com/lfflr/piwigo-openstreetmap/pull/18) wurden geschlossen, nachdem ihre Commits vollständig in `master` enthalten waren. Für diesen Rewrite ist nur noch der [Upstream-PR #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303) als Draft offen. Sein Quellbranch ist `lfflr:rewrite/gps-photo-workflow`.
 
@@ -12,7 +12,15 @@
 
 ## Stand und Prüfnachweise
 
-### Änderungen auf master nach Release 16.f
+### Fork-Release 16.g · 05.12.2026
+
+[Installations-ZIP 16.g](https://github.com/lfflr/piwigo-openstreetmap/releases/download/16.g/piwigo-openstreetmap-16.g.zip) · 974 106 Bytes · SHA-256 `b29f7100210cb0c0f9551b4e4a04141219babf099af1cd0e7cc40be10263d081`. Die Prüfsumme des öffentlichen Downloads stimmt mit dem lokal abgenommenen ZIP überein.
+
+- **Neuinstallation auf Piwigo 16.5.0:** Piwigo aktivierte Version 16.g, legte Einstellungen und Ortstabelle an und registrierte die GPS- und Tag-Sync-APIs.
+- **Update von 16.f:** Reverse-URL, Einstellungen, gespeicherte Orte, Foto-GPS, Tags und Originaldateien blieben erhalten. Piwigo entfernte die veralteten Kartendateien. Alle vier bisherigen Karten-URLs führten zur Übersicht.
+- **Prüfung des ZIP-Inhalts:** Alle vier Sprachkataloge enthielten die 278 geprüften Schlüssel mit passenden Platzhaltern. Beide mitgelieferten Leaflet-Suchdateien fanden im lokalen Chrome-Test den Ortsnamen `Berlin (Mitte)` bei der Eingabe `berlin (MITTE)`.
+
+### Entwicklungsnachweise für 16.g
 
 - Die alten Menü- und Kategorie-Einstiegsmodule, ihre beiden Templates, die vier alten Weltkarten-Templates und `osm_gen_template()` wurden entfernt. Die vier PHP-Einstiegspunkte für alte Kartenlinks bleiben erhalten. Alle vier leiteten in der lokalen Piwigo-16.5.0-Kopie zur Übersichtskarte weiter.
 - Die Sprachdateien für Englisch, Deutsch, Spanisch und Französisch decken die Kartenansichten, den Tag-Sync und die GPS-Bearbeitung ab. PHP lud alle vier Kataloge mit 278 gemeinsamen Schlüsseln und passenden Formatplatzhaltern. Der Tags-Tab zeigte Präfix und Anbieterhinweis in allen vier Sprachen.

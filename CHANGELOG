@@ -1,3 +1,9 @@
+16.g – fork release for Piwigo 16.5.0
+- Complete English, German, Spanish and French translations for the rewrite.
+- Remove unused map modules and templates while retaining the four bookmark redirects.
+- Match literal place names such as Berlin (Mitte) in both Leaflet search builds.
+- Verify fresh installation and update from 16.f on Piwigo 16.5.0.
+
 16.f – fork release for Piwigo 16.5.0
 - Add an overpass.ch reverse endpoint example to the Tags tab and German installation guide.
 - Verify fresh installation and update from 16.e, including preservation of the saved endpoint.

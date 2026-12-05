@@ -5,11 +5,11 @@ OpenStreetMap integration for the [Piwigo](https://piwigo.org/) photo gallery. D
 **Development repository:** [lfflr/piwigo-openstreetmap](https://github.com/lfflr/piwigo-openstreetmap)  
 **Fork source / upstream:** [Piwigo/piwigo-openstreetmap](https://github.com/Piwigo/piwigo-openstreetmap)
 
-## Install 16.f on Piwigo 16.5.0
+## Install 16.g on Piwigo 16.5.0
 
-Download **piwigo-openstreetmap-16.f.zip** from the [fork release](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.f). Extract the included `piwigo-openstreetmap` folder into your gallery’s `plugins` directory and activate OpenStreetMap in Administration. For an update, back up the database and plugin folder, deactivate the plugin, replace its folder and reactivate it. Uninstalling deletes saved places. [German installation and update guide](docs/INSTALLATION-16.5-DE.md)
+Download **piwigo-openstreetmap-16.g.zip** from the [fork release](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.g). Extract the included `piwigo-openstreetmap` folder into your gallery’s `plugins` directory and activate OpenStreetMap in Administration. For an update, back up the database and plugin folder, deactivate the plugin, replace its folder and reactivate it. Uninstalling deletes saved places. [German installation and update guide](docs/INSTALLATION-16.5-DE.md)
 
-The published ZIP passed fresh installation and an update from 16.e on Piwigo 16.5.0. The update preserved the saved reverse endpoint and existing gallery data. Testing on Piwigo 17.0.0beta1 covered the earlier 16.c package. Verification of 16.f on stable Piwigo 17 is pending.
+The published ZIP passed fresh installation and an update from 16.f on Piwigo 16.5.0. The update preserved the saved reverse endpoint and existing gallery data. Testing on Piwigo 17.0.0beta1 covered the earlier 16.c package. Verification of 16.g on stable Piwigo 17 is pending.
 
 ## Maps and GPS editing
 
