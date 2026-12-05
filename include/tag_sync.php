@@ -109,6 +109,17 @@ function osm_photo_address_text($photo)
   return '';
 }
 
+function osm_sync_retry_until(string $retry): int
+{
+  $now = time();
+  if (ctype_digit($retry))
+  {
+    return $now + max(1, min(PHP_INT_MAX - $now, (int) $retry));
+  }
+  $deadline = strtotime($retry);
+  return $deadline === false ? $now + 30 : max($now + 1, $deadline);
+}
+
 function osm_sync_lookup($endpoint, $image, $language, ?callable $request = null, bool $refresh = false)
 {
   global $conf, $prefixeTable;
@@ -138,9 +149,24 @@ function osm_sync_lookup($endpoint, $image, $language, ?callable $request = null
     return array('address' => json_decode($row['address'], true), 'cached' => true);
   }
 
+  // The shared lock serializes batch and upload lookups. Refresh the cooldown
+  // from the database because the request may have waited for that lock.
+  $row = pwg_db_fetch_assoc(pwg_query("SELECT value FROM ".CONFIG_TABLE." WHERE param='osm_provider_retry'"));
+  $retry = $row ? json_decode($row['value'], true) : null;
+  $provider = hash('sha256', $endpoint);
+  if (($retry['provider'] ?? null) === $provider && $retry['until'] > time())
+  {
+    return array('address' => null, 'cached' => false, 'status' => $retry['status'],
+      'retry_after' => (string) ($retry['until'] - time()));
+  }
   $agent = $conf['osm_geocoding_user_agent'] ?? 'Piwigo OpenStreetMap Tag Sync';
   list($status, $json, $retry_after) = ($request ?? 'osm_sync_http_request')($url, $agent);
 
+  if (in_array($status, array(429, 503), true))
+  {
+    $cooldown = array('provider' => $provider, 'status' => $status, 'until' => osm_sync_retry_until($retry_after ?? ''));
+    conf_update_param('osm_provider_retry', json_encode($cooldown));
+  }
   // The caller holds a site-wide lock, including this delay between outbound requests.
   usleep(1100000);
   $result = array('cached' => false, 'address' => null, 'status' => $status, 'retry_after' => $retry_after);
@@ -188,6 +214,13 @@ function osm_sync_public_state($job)
   )));
 }
 
+function osm_sync_lock_name()
+{
+  global $prefixeTable;
+  list($database) = pwg_db_fetch_row(pwg_query('SELECT DATABASE()'));
+  return 'osm-sync-'.substr(hash('sha256', $database.':'.$prefixeTable), 0, 48);
+}
+
 function osm_sync_control($action, $user_id, $job_id, $options)
 {
   global $prefixeTable;
@@ -197,8 +230,7 @@ function osm_sync_control($action, $user_id, $job_id, $options)
     $job = conf_get_param('osm_tag_sync_schema') ? osm_sync_job($user_id) : null;
     return array('job' => osm_sync_public_state($job));
   }
-  list($database) = pwg_db_fetch_row(pwg_query('SELECT DATABASE()'));
-  $lock = 'osm-sync-'.substr(hash('sha256', $database.':'.$prefixeTable), 0, 48);
+  $lock = osm_sync_lock_name();
   list($locked) = pwg_db_fetch_row(pwg_query("SELECT GET_LOCK('$lock',0)"));
   if ((int) $locked !== 1)
   {
@@ -283,17 +315,7 @@ function osm_sync_control($action, $user_id, $job_id, $options)
       if ($status === 429 or $status === 503)
       {
         $job['message'] = l10n('OSM_GEOCODING_HTTP_ERROR', $id, $status);
-        $retry = $lookup['retry_after'] ?? '';
-        $now = time();
-        if (ctype_digit($retry))
-        {
-          $job['retry_at'] = $now + max(1, min(PHP_INT_MAX - $now, (int) $retry));
-        }
-        else
-        {
-          $deadline = strtotime($retry);
-          $job['retry_at'] = $deadline === false ? $now + 30 : max($now + 1, $deadline);
-        }
+        $job['retry_at'] = osm_sync_retry_until($lookup['retry_after'] ?? '');
         $paused = true;
         break;
       }

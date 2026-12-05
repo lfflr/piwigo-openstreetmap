@@ -46,6 +46,7 @@
   <input type="hidden" name="osm_sync_job" value="{$OSM_JOB.id|default:''|escape:'html'}">
   <fieldset id="tags">
 	<legend>{'Manage tags'|@translate}</legend>
+    <p><label><input type="checkbox" name="osm_upload_address_tags" value="1"{if $OSM_UPLOAD_ADDRESS_TAGS} checked{/if}> {'OSM_UPLOAD_ADDRESS_TAGS'|translate}</label></p>
 	<ul>
 		<li>
 			<label>

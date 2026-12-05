@@ -116,6 +116,7 @@ if (isset($_POST['osm_tag_save']))
   {
     unset($settings['osm_sync_refresh_addresses']);
     $sync_options = $settings;
+    conf_update_param('osm_upload_address_tags', isset($_POST['osm_upload_address_tags']) ? '1' : '0', true);
     conf_update_param('osm_tag_sync_options', $sync_options);
     $page['infos'][] = l10n('Your configuration settings are saved');
   }
@@ -156,7 +157,8 @@ $template->assign(
 		'language_options' 		=> $languages,
 		'language_selected'		=> $sync_options['language'],
 		'PWG_TOKEN'			=> get_pwg_token(),
-		'OSM_CAN_CONFIGURE_ENDPOINT' => $can_configure_endpoint,
+		'OSM_UPLOAD_ADDRESS_TAGS' => conf_get_param('osm_upload_address_tags', '0'),
+        'OSM_CAN_CONFIGURE_ENDPOINT' => $can_configure_endpoint,
         'OSM_REVERSE_URL' => $can_configure_endpoint ? conf_get_param('osm_reverse_url', '') : '',
         'OSM_SYNC_AVAILABLE'		=> osm_sync_endpoint() !== null,
 		'OSM_SYNC_URL' => get_root_url().'ws.php?format=json',

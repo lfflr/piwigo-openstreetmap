@@ -61,6 +61,11 @@ add_event_handler('ws_add_methods', 'osm_register_geo_write_method',
     EVENT_HANDLER_PRIORITY_NEUTRAL, OSM_PATH.'include/ws_geo_write.inc.php');
 add_event_handler('ws_add_methods', 'osm_register_tag_sync_method',
     EVENT_HANDLER_PRIORITY_NEUTRAL, OSM_PATH.'include/ws_tag_sync.inc.php');
+if (conf_get_param('osm_upload_address_tags', '0'))
+{
+    add_event_handler('upload_file', 'osm_mark_upload_boundary', EVENT_HANDLER_PRIORITY_NEUTRAL, OSM_PATH.'include/tag_upload.php');
+    add_event_handler('loc_end_add_uploaded_file', 'osm_schedule_upload_tags', EVENT_HANDLER_PRIORITY_NEUTRAL + 1, OSM_PATH.'include/tag_upload.php');
+}
 add_event_handler('loc_end_add_uploaded_file', 'osm_import_uploaded_gps',
     EVENT_HANDLER_PRIORITY_NEUTRAL, OSM_PATH.'include/exif_gps.php');
 

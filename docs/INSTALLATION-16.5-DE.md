@@ -26,6 +26,10 @@ Für das Schreiben von GPS in Original-JPEGs braucht PHP Zugriff auf ExifTool un
 
 Ab 16.e kann der Webmaster den Reverse-Endpunkt direkt im Tags-Tab speichern, sofern ihn die lokale Konfiguration nicht vorgibt. Ohne Adressdienst zählt die Simulation die Fotos mit GPS. Bei ausgeschaltetem JavaScript verarbeitet **Abgleich starten** das erste Paket, **Fortsetzen** das jeweils nächste.
 
+### Automatische Adress-Tags für neue Uploads (Entwicklungsstand nach 16.g)
+
+Im Tags-Tab den Reverse-Endpunkt hinterlegen, Präfix, Sprache und Adressfelder auswählen, **Neue Fotos mit GPS nach dem Upload automatisch mit Adress-Tags versehen** aktivieren und **Einstellungen sichern**. Die Option ist standardmäßig aus. Sie gilt für neue GPS-Fotos in allen Alben. Die Simulation gilt für manuelle Läufe. Bei einem ausgefallenen Adressdienst lassen sich fehlende Tags später per Abgleich ergänzen.
+
 ### Beispiel mit overpass.ch
 
 Kopiere diese URL in **OpenStreetMap → Tags → Reverse-URL des eigenen Adressdienstes**. Ersetze `YOUR_API_KEY` durch deinen persönlichen overpass.ch-Schlüssel und klicke neben dem Feld auf **Einstellungen sichern**.

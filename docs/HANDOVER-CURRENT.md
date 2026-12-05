@@ -12,6 +12,12 @@
 
 ## Stand und Prüfnachweise
 
+### Auf master nach 16.g: Adress-Tags nach dem Upload
+
+Die standardmäßig ausgeschaltete Option im Tags-Tab verwendet den gespeicherten Reverse-Endpunkt, Präfix, Sprache und die ausgewählten Adressfelder. Upload und manueller Abgleich teilen sich Cache, Dienstsperre und Retry-After. Bei einer fehlgeschlagenen Abfrage bleibt das Foto erhalten. Der manuelle Abgleich kann die Tags später ergänzen.
+
+Lokal mit Piwigo 16.5.0, künstlichen JPEGs über `pwg.images.addSimple` und einem Loopback-Adressdienst geprüft: ausgeschaltet keine Abfrage, ohne GPS keine Tags, am Äquator zwei präfixierte Tags für Ort und Land, Anfrage mit `de-DE`, Cache-Treffer beim zweiten Foto am selben Ort, erfolgreicher Upload bei HTTP 503, keine weitere Anfrage während Retry-After und erfolgreiches Deaktivieren.
+
 ### Fork-Release 16.g · 05.12.2026
 
 [Installations-ZIP 16.g](https://github.com/lfflr/piwigo-openstreetmap/releases/download/16.g/piwigo-openstreetmap-16.g.zip) · 974 106 Bytes · SHA-256 `b29f7100210cb0c0f9551b4e4a04141219babf099af1cd0e7cc40be10263d081`. Die Prüfsumme des öffentlichen Downloads stimmt mit dem lokal abgenommenen ZIP überein.

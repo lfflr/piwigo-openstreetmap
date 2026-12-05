@@ -301,3 +301,4 @@ $lang['OSM Geotagged'] = 'Fotos con GPS';
 $lang['OSM Not geotagged'] = 'Fotos sin GPS';
 $lang['Place "%s" already exists'] = 'El lugar «%s» ya existe.';
 $lang['Select at least two places for merging'] = 'Selecciona al menos dos lugares para combinarlos.';
+$lang['OSM_UPLOAD_ADDRESS_TAGS'] = 'Añadir etiquetas de dirección automáticamente a las fotos nuevas con GPS después de subirlas';
