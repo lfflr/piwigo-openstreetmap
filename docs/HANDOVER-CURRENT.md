@@ -6,7 +6,7 @@
 
 **Arbeitsbasis:** `master` im Fork. Am 04.12.2026 wurde der Rewrite per Fast-Forward von `d94758f` auf `af9d941` übernommen. Der Release-Tag `16.h` bezeichnet den geprüften Paketstand `a874393`.
 
-**Abgeschlossene Fork-PRs:** GitHub führt die Rewrite-Basis [#8](https://github.com/lfflr/piwigo-openstreetmap/pull/8) als gemergt. Der Tag-Sync [#17](https://github.com/lfflr/piwigo-openstreetmap/pull/17) und der GPS-Foto-Workflow [#18](https://github.com/lfflr/piwigo-openstreetmap/pull/18) wurden geschlossen, nachdem ihre Commits vollständig in `master` enthalten waren. Für diesen Rewrite ist nur noch der [Upstream-PR #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303) als Draft offen. Sein Quellbranch ist `lfflr:rewrite/gps-photo-workflow`.
+**Abgeschlossene Fork-PRs:** GitHub führt die Rewrite-Basis [#8](https://github.com/lfflr/piwigo-openstreetmap/pull/8) als gemergt. Der Tag-Sync [#17](https://github.com/lfflr/piwigo-openstreetmap/pull/17) und der GPS-Foto-Workflow [#18](https://github.com/lfflr/piwigo-openstreetmap/pull/18) wurden geschlossen, nachdem ihre Commits vollständig in `master` enthalten waren. Für diesen Rewrite ist nur noch der [Upstream-PR #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303) als Draft offen. Sein Quellbranch ist `lfflr:rewrite/gps-photo-workflow`. Am 06.12.2026 zeigte dieser Branch auf den Release-Commit `a874393` (16.h). Die PR-Beschreibung verlinkt das Fork-Release und dokumentiert die Neuinstallation, das Update von 16.g und den Upload-Test unter Piwigo 16.5.0.
 
 **Fork-Ursprung:** [Piwigo/piwigo-openstreetmap](https://github.com/Piwigo/piwigo-openstreetmap)
 
