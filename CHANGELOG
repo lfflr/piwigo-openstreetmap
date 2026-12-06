@@ -1,3 +1,8 @@
+16.h – fork release for Piwigo 16.5.0
+- Optionally tag new GPS photos on upload using the saved reverse endpoint, prefix, language and address fields.
+- Uploads and manual sync share the address cache and respect provider cooldowns.
+- Verify fresh installation and update from 16.g with automatic upload tagging initially disabled.
+
 16.g – fork release for Piwigo 16.5.0
 - Complete English, German, Spanish and French translations for the rewrite.
 - Remove unused map modules and templates while retaining the four bookmark redirects.

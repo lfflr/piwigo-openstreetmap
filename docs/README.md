@@ -2,7 +2,7 @@
 
 Dieses Verzeichnis ist die **maßgebliche Dokumentationsstelle** für neue Chats und die Weiterentwicklung auf `master` von `lfflr/piwigo-openstreetmap`.
 
-**Version 16.g für Piwigo 16.5.0:** [Release-ZIP und Prüfsumme](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.g) · [Installation und Update](INSTALLATION-16.5-DE.md).
+**Version 16.h für Piwigo 16.5.0:** [Release-ZIP und Prüfsumme](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.h) · [Installation und Update](INSTALLATION-16.5-DE.md).
 
 1. **[Aktuelle Übergabe](HANDOVER-CURRENT.md)** – verifizierter Projektstand, Branch/PR, Testnachweise, offene Punkte und nächste Schritte.
 2. **[Entwicklungsplan](REWRITE-PLAN.md)** – Architektur, Arbeitspakete R0–R5 und Abnahmekriterien.

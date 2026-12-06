@@ -1,10 +1,10 @@
 # Aktuelle Übergabe für den gemeinsamen Entwicklungschat
 
-**Stand:** [Fork-Release 16.g](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.g) für Piwigo 16.5.0 veröffentlicht · [Upstream-Draft #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303)
+**Stand:** [Fork-Release 16.h](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.h) für Piwigo 16.5.0 veröffentlicht · [Upstream-Draft #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303)
 
 **Entwicklungsrepository:** [lfflr/piwigo-openstreetmap](https://github.com/lfflr/piwigo-openstreetmap)
 
-**Arbeitsbasis:** `master` im Fork. Am 04.12.2026 wurde der Rewrite per Fast-Forward von `d94758f` auf `af9d941` übernommen. Der Release-Tag `16.g` bezeichnet den geprüften Paketstand `6b0cdb5`.
+**Arbeitsbasis:** `master` im Fork. Am 04.12.2026 wurde der Rewrite per Fast-Forward von `d94758f` auf `af9d941` übernommen. Der Release-Tag `16.h` bezeichnet den geprüften Paketstand `a874393`.
 
 **Abgeschlossene Fork-PRs:** GitHub führt die Rewrite-Basis [#8](https://github.com/lfflr/piwigo-openstreetmap/pull/8) als gemergt. Der Tag-Sync [#17](https://github.com/lfflr/piwigo-openstreetmap/pull/17) und der GPS-Foto-Workflow [#18](https://github.com/lfflr/piwigo-openstreetmap/pull/18) wurden geschlossen, nachdem ihre Commits vollständig in `master` enthalten waren. Für diesen Rewrite ist nur noch der [Upstream-PR #303](https://github.com/Piwigo/piwigo-openstreetmap/pull/303) als Draft offen. Sein Quellbranch ist `lfflr:rewrite/gps-photo-workflow`.
 
@@ -12,7 +12,11 @@
 
 ## Stand und Prüfnachweise
 
-### Auf master nach 16.g: Adress-Tags nach dem Upload
+### Fork-Release 16.h · 06.12.2026
+
+[Installations-ZIP 16.h](https://github.com/lfflr/piwigo-openstreetmap/releases/download/16.h/piwigo-openstreetmap-16.h.zip) · 976 192 Bytes · SHA-256 `d2b96c86e81fea33f61c67a645f349f26aea36cd772408b3e0d197d5b4d2b4f7`. Der öffentliche Download stimmt mit dem geprüften lokalen Paket überein.
+
+In separaten lokalen Kopien von Piwigo 16.5.0 wurden Neuinstallation und Update von 16.g geprüft. Piwigo aktivierte 16.h und registrierte die GPS- und Tag-Sync-APIs. Beim Update blieben Einstellungen einschließlich Reverse-Endpunkt, gespeicherte Orte, Foto-GPS, Tags und Originaldateien erhalten. In beiden Fällen war die Upload-Option zunächst aus. Nach dem Einschalten erhielt ein künstliches GPS-Foto die gewählten Orts- und Länder-Tags mit dem gespeicherten Präfix. Ein Foto ohne GPS löste keine Adressabfrage aus.
 
 Die standardmäßig ausgeschaltete Option im Tags-Tab verwendet den gespeicherten Reverse-Endpunkt, Präfix, Sprache und die ausgewählten Adressfelder. Upload und manueller Abgleich teilen sich Cache, Dienstsperre und Retry-After. Bei einer fehlgeschlagenen Abfrage bleibt das Foto erhalten. Der manuelle Abgleich kann die Tags später ergänzen.
 
