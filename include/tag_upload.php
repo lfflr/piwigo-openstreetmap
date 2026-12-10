@@ -16,7 +16,27 @@ function osm_schedule_upload_tags($image)
     if (isset($osm_upload_last_id) && $id > (int) $osm_upload_last_id)
     {
         // Several upload APIs finish writing the caller's own tags after the upload event.
-        register_shutdown_function('osm_tag_uploaded_photo', $id);
+        if (defined('IN_WS') && IN_WS)
+        {
+            $done = false;
+            $finish = static function () use ($id, &$done) {
+                if (!$done)
+                {
+                    $done = true;
+                    osm_tag_uploaded_photo($id);
+                }
+            };
+            // uploadAsync invalidates the cache after set_tags(), before building its getInfo response.
+            if (($_REQUEST['method'] ?? '') === 'pwg.images.uploadAsync')
+            {
+                add_event_handler('invalidate_user_cache', $finish);
+            }
+            add_event_handler('sendResponse', $finish);
+        }
+        else
+        {
+            register_shutdown_function('osm_tag_uploaded_photo', $id);
+        }
     }
     unset($osm_upload_last_id);
 }

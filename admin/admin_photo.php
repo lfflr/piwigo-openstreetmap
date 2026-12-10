@@ -59,6 +59,8 @@ if (isset($_POST['submit']) || isset($_POST['osm_erase_coords'])) {
 }
 
 include_once(PHPWG_ROOT_PATH.'admin/include/tabsheet.class.php');
+global $admin_photo_base_url;
+$admin_photo_base_url = get_root_url().'admin.php?page=photo-'.$imageId;
 $tabsheet = new tabsheet();
 $tabsheet->set_id('photo');
 $tabsheet->select('openstreetmap');

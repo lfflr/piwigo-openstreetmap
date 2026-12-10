@@ -12,6 +12,12 @@
 
 ## Stand und Prüfnachweise
 
+### Auf master nach 16.h · 10.12.2026
+
+- Fotoeditor: Im OpenStreetMap-Reiter fehlte Piwigos Basis-URL für die Foto-Reiter. Die Links für Eigenschaften und Bildschwerpunkt enthalten jetzt die geprüfte Foto-ID. Beide Ziele über die erzeugten Links in der lokalen Piwigo-16.5.0-Kopie geöffnet.
+- App-Upload: Das veröffentlichte ZIP 16.h lieferte bei `pwg.images.uploadAsync` eine Antwort ohne den neuen Adress-Tag, obwohl der Tag nach Abschluss in der Datenbank stand. Der korrigierte Ablauf schreibt nach den vom Client gesetzten Tags und vor dem Aufbau der Fotoantwort. Drei synthetische GPS-JPEGs in je zwei Teilen mit manuellem Tag hochgeladen. Die Antwort jedes Uploads enthielt den Orts-Tag, die Datenbank beide Tags. Der Test verwendete PHP-CGI, MariaDB und einen lokalen Adressdienst. PHP-Lint und vier Repository-Tests erfolgreich.
+- Ein dauerhaft fehlender Datenbankeintrag auf der gemeldeten Galerie ist damit nicht diagnostiziert. Die Upload-Option, gespeicherte Adressfelder und eine erfolgreiche Provider-Antwort bleiben Voraussetzungen. Bereits hochgeladene Fotos lassen sich per manuellem Tag-Sync ergänzen.
+
 ### Fork-Release 16.h · 06.12.2026
 
 [Installations-ZIP 16.h](https://github.com/lfflr/piwigo-openstreetmap/releases/download/16.h/piwigo-openstreetmap-16.h.zip) · 976 192 Bytes · SHA-256 `d2b96c86e81fea33f61c67a645f349f26aea36cd772408b3e0d197d5b4d2b4f7`. Der öffentliche Download stimmt mit dem geprüften lokalen Paket überein.
