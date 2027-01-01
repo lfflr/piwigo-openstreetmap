@@ -12,6 +12,18 @@
 
 ## Stand und Prüfnachweise
 
+### Anpassung an Piwigo 17.0.0 · 01.01.2027
+
+Ausgangs-SHA `c997336`. Geändert: `gpx.inc.php`, `template/osm-gpx.tpl`, `template/osm-public-map.css`, `template/osm-map-assets.tpl`. Keine Datenbankmigration im Plugin. Veröffentlichung als Fork-Release 17.f. Die Prüfungen liefen mit einem Testpaket unter der Nummer 17.a, von dem sich 17.f nur in Versionsangaben und Dokumentation unterscheidet.
+
+- **GPX-Upload:** Piwigo 17 vergleicht den MIME-Typ jeder hochgeladenen Datei mit `$conf['mime_types_for_ext']` und lässt für GPX nur `application/gpx+xml` zu. PHP erkennt GPX als `text/xml`, ohne XML-Deklaration als `text/plain`. 16.h scheiterte deshalb mit Fehler 415. Das Plugin ergänzt die zulässigen Typen. Eine HTML-Datei mit der Endung `.gpx` wird weiterhin abgelehnt.
+- **Theme Macadamia** (Stand `7984b2d`): Die GPX-Karte hatte die Breite 0, und die feste Infoleiste verdeckte den rechten Rand der Aufnahmeort-Karte. Beides korrigiert und in Chromium bei 1300, 800 und 390 Pixeln Breite geprüft. Die seitliche Überbreite auf 390 Pixeln kommt vom Theme und tritt auch auf `tags.php` auf.
+- **Neuinstallation auf 17.0.0** (PHP 8.3.6, MariaDB 10.11): Foto-, Album-, Welt- und GPX-Karte, die drei Einstellungsreiter, GPS-Schreiben in Einzel- und Stapelmodus, Korrektur im Fotoeditor bis ins EXIF, gespeicherter Ort, Tag-Sync mit lokalem Adressdienst und `uploadAsync` in zwei Teilen mit Adress-Tags in der Antwort. Gastzugriff auf die Weltkarte ergab 403, Schreibzugriffe ohne Anmeldung oder mit falschem Token wurden abgelehnt.
+- **Upgrade 16.5.0 mit 16.h auf 17.0.0:** Piwigo deaktivierte das Plugin und stellte dessen Tabellen auf InnoDB und utf8mb4 um. Nach dem Einspielen und Aktivieren von 17.a waren Foto-GPS, Tags, Zuordnungen, Orte, Einstellungen und Originaldateien unverändert. GPS-Schreiben in allen drei Wegen bestand danach erneut.
+- **Gegenprobe auf 16.5.0:** GPX-Upload, GPX-Karte und die drei GPS-Schreibwege bestanden.
+- PHP-Lint und alle vier Repository-Tests erfolgreich.
+- Nicht geprüft: echte Kartenkacheln und externer Adressdienst (kein Netzzugang in der Testumgebung), das Update über Piwigos Erweiterungsverwaltung sowie weitere Themes.
+
 ### Auf master nach 16.h · 10.12.2026
 
 - Fotoeditor: Im OpenStreetMap-Reiter fehlte Piwigos Basis-URL für die Foto-Reiter. Die Links für Eigenschaften und Bildschwerpunkt enthalten jetzt die geprüfte Foto-ID. Beide Ziele über die erzeugten Links in der lokalen Piwigo-16.5.0-Kopie geöffnet.
@@ -372,8 +384,8 @@ Je Bereich eine Aufwärmnavigation und drei gemessene Browseraufrufe. Die Zeit r
 ## Nächster Arbeitsblock
 
 1. Antwortzeiten der Ausschnittsabfragen bei großen Alben und vielen Albumzuordnungen messen.
-2. Zusätzliche Themes, Piwigo 17 und die Konfiguration externer Kachelanbieter separat abnehmen. Für produktionsnahe Adressdienste eine eigene Freigabe und Testplanung klären.
-3. Die GPS-Speicherwege und Berechtigungsprüfungen nach Erscheinen der stabilen Piwigo-17-Version lokal wiederholen. Dabei Bestandsdaten einer aktualisierten Galerie einbeziehen. Details stehen in [R1-API-ADAPTER.md](R1-API-ADAPTER.md) und [REWRITE-PLAN.md](REWRITE-PLAN.md).
+2. Weitere Themes und die Konfiguration externer Kachelanbieter separat abnehmen. Für produktionsnahe Adressdienste eine eigene Freigabe und Testplanung klären.
+3. Das Update auf 17.f über Piwigos Erweiterungsverwaltung auf 17.0.0 prüfen. Technische Details stehen in [R1-API-ADAPTER.md](R1-API-ADAPTER.md) und [REWRITE-PLAN.md](REWRITE-PLAN.md).
 
 ## Zusammenarbeit
 

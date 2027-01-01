@@ -1,6 +1,6 @@
 {html_head}
   <link rel="stylesheet" href="{$path}leaflet/leaflet.css">
-  <link rel="stylesheet" href="{$path}template/osm-public-map.css">
+  <link rel="stylesheet" href="{$path}template/osm-public-map.css?v=17.f">
   <script src="{$path}leaflet/leaflet.js"></script>
   {if $cluster}
     <link rel="stylesheet" href="{$path}leaflet/MarkerCluster.css">

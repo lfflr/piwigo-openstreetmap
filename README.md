@@ -5,11 +5,13 @@ OpenStreetMap integration for the [Piwigo](https://piwigo.org/) photo gallery. D
 **Development repository:** [lfflr/piwigo-openstreetmap](https://github.com/lfflr/piwigo-openstreetmap)  
 **Fork source / upstream:** [Piwigo/piwigo-openstreetmap](https://github.com/Piwigo/piwigo-openstreetmap)
 
-## Install 16.h on Piwigo 16.5.0
+## Install 17.f on Piwigo 17.0.0 or 16.5.0
 
-Download **piwigo-openstreetmap-16.h.zip** from the [fork release](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/16.h). Extract the included `piwigo-openstreetmap` folder into your gallery’s `plugins` directory and activate OpenStreetMap in Administration. For an update, back up the database and plugin folder, deactivate the plugin, replace its folder and reactivate it. Uninstalling deletes saved places. [German installation and update guide](docs/INSTALLATION-16.5-DE.md)
+Download **piwigo-openstreetmap-17.f.zip** from the [fork release](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/17.f). Extract the included `piwigo-openstreetmap` folder into your gallery’s `plugins` directory and activate OpenStreetMap in Administration. For an update, back up the database and plugin folder, deactivate the plugin, replace its folder and reactivate it. Uninstalling deletes saved places. [German installation and update guide](docs/INSTALLATION-16.5-DE.md)
 
-The published ZIP passed fresh installation and an update from 16.g on Piwigo 16.5.0. The update preserved the saved reverse endpoint and existing gallery data. Testing on Piwigo 17.0.0beta1 covered the earlier 16.c package. Verification of 16.h on stable Piwigo 17 is pending.
+### Upgrading Piwigo from 16 to 17
+
+On Piwigo 17, release 16.h rejects GPX uploads, and in the Macadamia theme its GPX map is invisible. Piwigo deactivates plugins when upgrading from 16 to 17: update this plugin, then activate it again under Administration → Plugins. Settings, saved places, GPS data and tags are retained. See the [handover](docs/HANDOVER-CURRENT.md) for the checks.
 
 ## Maps and GPS editing
 
