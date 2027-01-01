@@ -1,3 +1,10 @@
+17.a – for Piwigo 17.0.0 and 16.5.0 (not released yet)
+- Accept GPX uploads on Piwigo 17, which checks the MIME type of every uploaded file.
+- Show the GPX map in Macadamia, the theme introduced with Piwigo 17. It had no width there.
+- Keep the photo location map clear of Macadamia's info sidebar.
+- Fix photo editor links to the other photo tabs.
+- Return the address tags in the response to chunked app uploads.
+
 16.h – fork release for Piwigo 16.5.0
 - Optionally tag new GPS photos on upload using the saved reverse endpoint, prefix, language and address fields.
 - Uploads and manual sync share the address cache and respect provider cooldowns.

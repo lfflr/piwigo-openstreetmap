@@ -28,6 +28,13 @@ if (!defined('PHPWG_ROOT_PATH')) die('Hacking attempt!');
 // Add GPX support file extensions
 array_push($conf['file_ext'], 'gpx');
 
+// Since Piwigo 17, uploads are checked against this list. GPX has no magic signature, so PHP's
+// fileinfo reports it as generic XML, or as plain text when the XML declaration is missing.
+$conf['mime_types_for_ext']['gpx'] = array_unique(array_merge(
+	$conf['mime_types_for_ext']['gpx'] ?? array(),
+	array('application/gpx+xml', 'application/xml', 'text/xml', 'text/plain')
+));
+
 // Hook on to an event to display videos as standard images
 add_event_handler('render_element_content', 'osm_render_media', EVENT_HANDLER_PRIORITY_NEUTRAL, 2);
 function osm_render_media($content, $picture)

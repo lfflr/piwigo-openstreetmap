@@ -13,6 +13,14 @@
   margin-inline: auto;
 }
 
+/* Macadamia (Piwigo 17) pins a 270px info sidebar over the right edge of the photo page. */
+@media (min-width: 769px) {
+  .macadam-picture-container ~ .osm-photo-location {
+    max-width: min(56rem, calc(100% - 270px - 2rem));
+    margin-inline: max(1rem, calc((100% - 270px - 56rem) / 2)) auto;
+  }
+}
+
 .osm-map-heading {
   display: flex;
   align-items: baseline;

@@ -15,6 +15,10 @@
  max-width: 1280px;
  margin: 0px auto;
 }
+/* Macadamia (Piwigo 17) shrinks #theImage to its content, which leaves the map no width. */
+.macadam-photo-display > #theImage {
+ width: 100%;
+}
 {/literal}
 {/html_style}
 

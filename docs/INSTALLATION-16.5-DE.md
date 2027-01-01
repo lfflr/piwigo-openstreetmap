@@ -20,6 +20,10 @@ Du benötigst Dateizugriff auf die betreffende Piwigo-Installation und ein Piwig
 
 Beim geprüften Update von 16.g auf 16.h blieb die gespeicherte Reverse-URL im Formular und in der Datenbank erhalten. Im Tags-Tab erscheint das overpass.ch-Beispiel als Hinweis. Dein bisheriger Endpunkt gilt weiterhin.
 
+## Umstieg auf Piwigo 17
+
+Piwigo deaktiviert beim Upgrade von 16 auf 17 alle Plugins. Ersetze danach den Plugin-Ordner durch eine Version mit Piwigo-17-Anpassungen (nach 16.h) und aktiviere **OpenStreetMap** in der Plugin-Verwaltung wieder. Einstellungen, Orte, GPS-Daten und Tags bleiben erhalten. Mit 16.h lehnt Piwigo 17 GPX-Uploads ab.
+
 ## Zusätzliche Funktionen
 
 Für das Schreiben von GPS in Original-JPEGs braucht PHP Zugriff auf ExifTool und Schreibrechte an den betreffenden Originalen. Für den Adress-Tag-Sync wird ein eigener oder dafür zugelassener Nominatim-kompatibler Adressdienst benötigt. Dessen Reverse-Endpunkt lässt sich über `$conf['osm_geocoding_endpoint']` in `local/config/config.inc.php` einstellen. Ein erster Lauf im Modus **Simulation** zeigt das Ergebnis vor dem Schreiben. Der Sync verwendet die eingebauten Piwigo-Tags.
