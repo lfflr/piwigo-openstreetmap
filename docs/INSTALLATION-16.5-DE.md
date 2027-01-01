@@ -22,7 +22,7 @@ Beim geprüften Update von 16.g auf 16.h blieb die gespeicherte Reverse-URL im F
 
 ## Umstieg auf Piwigo 17
 
-Piwigo deaktiviert beim Upgrade von 16 auf 17 alle Plugins. Ersetze danach den Plugin-Ordner durch eine Version mit Piwigo-17-Anpassungen (nach 16.h) und aktiviere **OpenStreetMap** in der Plugin-Verwaltung wieder. Einstellungen, Orte, GPS-Daten und Tags bleiben erhalten. Mit 16.h lehnt Piwigo 17 GPX-Uploads ab.
+Piwigo deaktiviert beim Upgrade von 16 auf 17 alle Plugins. Ersetze danach den Plugin-Ordner durch den aus dem [Fork-Release 17.f](https://github.com/lfflr/piwigo-openstreetmap/releases/tag/17.f) und aktiviere **OpenStreetMap** in der Plugin-Verwaltung wieder. Einstellungen, Orte, GPS-Daten und Tags bleiben erhalten. Mit 16.h lehnt Piwigo 17 GPX-Uploads ab.
 
 ## Zusätzliche Funktionen
 

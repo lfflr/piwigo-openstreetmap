@@ -1,4 +1,4 @@
-17.a – for Piwigo 17.0.0 and 16.5.0 (not released yet)
+17.f – fork release for Piwigo 17.0.0 and 16.5.0
 - Accept GPX uploads on Piwigo 17, which checks the MIME type of every uploaded file.
 - Show the GPX map in Macadamia, the theme introduced with Piwigo 17. It had no width there.
 - Keep the photo location map clear of Macadamia's info sidebar.

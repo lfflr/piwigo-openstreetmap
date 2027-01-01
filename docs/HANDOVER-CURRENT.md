@@ -14,7 +14,7 @@
 
 ### Anpassung an Piwigo 17.0.0 · 01.01.2027
 
-Ausgangs-SHA `c997336`. Geändert: `gpx.inc.php`, `template/osm-gpx.tpl`, `template/osm-public-map.css`, `template/osm-map-assets.tpl`. Keine Datenbankmigration im Plugin. Ein Release 17.a ist noch nicht veröffentlicht.
+Ausgangs-SHA `c997336`. Geändert: `gpx.inc.php`, `template/osm-gpx.tpl`, `template/osm-public-map.css`, `template/osm-map-assets.tpl`. Keine Datenbankmigration im Plugin. Veröffentlichung als Fork-Release 17.f. Die Prüfungen liefen mit einem Testpaket unter der Nummer 17.a, von dem sich 17.f nur in Versionsangaben und Dokumentation unterscheidet.
 
 - **GPX-Upload:** Piwigo 17 vergleicht den MIME-Typ jeder hochgeladenen Datei mit `$conf['mime_types_for_ext']` und lässt für GPX nur `application/gpx+xml` zu. PHP erkennt GPX als `text/xml`, ohne XML-Deklaration als `text/plain`. 16.h scheiterte deshalb mit Fehler 415. Das Plugin ergänzt die zulässigen Typen. Eine HTML-Datei mit der Endung `.gpx` wird weiterhin abgelehnt.
 - **Theme Macadamia** (Stand `7984b2d`): Die GPX-Karte hatte die Breite 0, und die feste Infoleiste verdeckte den rechten Rand der Aufnahmeort-Karte. Beides korrigiert und in Chromium bei 1300, 800 und 390 Pixeln Breite geprüft. Die seitliche Überbreite auf 390 Pixeln kommt vom Theme und tritt auch auf `tags.php` auf.
@@ -385,7 +385,7 @@ Je Bereich eine Aufwärmnavigation und drei gemessene Browseraufrufe. Die Zeit r
 
 1. Antwortzeiten der Ausschnittsabfragen bei großen Alben und vielen Albumzuordnungen messen.
 2. Weitere Themes und die Konfiguration externer Kachelanbieter separat abnehmen. Für produktionsnahe Adressdienste eine eigene Freigabe und Testplanung klären.
-3. Release 17.a veröffentlichen und das Update über Piwigos Erweiterungsverwaltung auf 17.0.0 prüfen. Technische Details stehen in [R1-API-ADAPTER.md](R1-API-ADAPTER.md) und [REWRITE-PLAN.md](REWRITE-PLAN.md).
+3. Das Update auf 17.f über Piwigos Erweiterungsverwaltung auf 17.0.0 prüfen. Technische Details stehen in [R1-API-ADAPTER.md](R1-API-ADAPTER.md) und [REWRITE-PLAN.md](REWRITE-PLAN.md).
 
 ## Zusammenarbeit
 
